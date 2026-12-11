@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux Essentials 2.0 Simulator</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">LE</span>
+    <div>
+      <strong>Linux Essentials Simulator</strong>
+      <small>Exam 010 · Objectives v2.0</small>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-view="dashboard" class="active">Dashboard</button>
+    <button data-view="study">Study</button>
+    <button data-view="terminal">Terminal</button>
+    <button data-view="new">New test</button>
+    <button data-view="history">History</button>
+    <button data-view="bank">Question bank</button>
+    <button data-view="about">About the exam</button>
+  </nav>
+  <button class="icon-btn" id="themeToggle" title="Toggle light/dark theme" aria-label="Toggle theme">◐</button>
+</header>
+
+<main id="app"></main>
+
+<div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+<div id="modal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="questions/example.js"></script>
+<script src="study/example.js"></script>
+<script src="terminal/tshell.js"></script>
+<script src="terminal/handbook-example.js"></script>
+<script src="terminal/drills-example.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

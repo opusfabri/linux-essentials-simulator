@@ -1,0 +1,5 @@
+# Never publish the official material or personal notes
+*.pdf
+*.rnote
+backup*/
+*-backup/
