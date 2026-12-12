@@ -1702,7 +1702,7 @@
       <div class="card section">
         <h2>How to use the app to tell whether you are ready</h2>
         <ol>
-          <li>Study an objective in the <b>Study</b> tab , then practice only that objective, with feedback.</li>
+          <li>Study an objective in the <b>Study</b> tab, then practice only that objective, with feedback.</li>
           <li>At the end of the day, use <b>Review mistakes</b> until nothing is pending.</li>
           <li>Once you have covered the material, take <b>mock exams</b> under real conditions: 60 minutes and no notes.</li>
           <li>Consider yourself ready when all 5 dashboard criteria are green: 3 mock exams, average ≥ 75%, latest one passed, every topic ≥ 70%, and coverage ≥ 80%.</li>

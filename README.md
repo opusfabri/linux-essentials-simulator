@@ -114,5 +114,88 @@ Cada tipo de conteúdo é um arquivo JavaScript simples, listado no `index.html`
 
 Cada arquivo começa com um comentário que explica os campos.
 
+---
+
+## Aumentar o banco de questões com o Claude, a partir do material oficial (uso pessoal)
+
+Dá para pedir ao [Claude Code](https://code.claude.com/docs/en/setup) que leia o PDF oficial da LPI e gere mais questões, notas e exercícios **só para você**, no seu computador.
+
+> ⚖️ **Por que "só para você"?** O material da LPI é licenciado como
+> [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.pt-br): você pode usá-lo e adaptá-lo para estudar,
+> mas **não pode compartilhar** o que criar a partir dele. Por isso, esse conteúdo vai para arquivos `local.js`, que o Git ignora
+> e que o app carrega só na sua cópia. **Não publique esses arquivos** nem o PDF (em fork, site, grupo etc.).
+
+### O que você precisa
+- Um **computador com Windows, Linux ou macOS**. No Android não funciona, porque o Claude Code roda no terminal do computador.
+- Uma **conta Claude com acesso ao Claude Code** (plano pago ou créditos de API).
+- O app **baixado**, de preferência com `git clone`: veja as seções [Windows](#windows) e [Debian](#debian-ubuntu-linux-mint-pop_os-e-derivados) acima.
+  O conteúdo local só aparece na **cópia baixada**. A versão online não enxerga os arquivos do seu computador.
+
+### Passo 1: instalar o Claude Code
+**Linux / macOS / WSL:**
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+**Windows (PowerShell):**
+```powershell
+irm https://claude.ai/install.ps1 | iex
+```
+Depois rode `claude doctor` para conferir a instalação. Se algo der errado, veja a [documentação oficial de instalação](https://code.claude.com/docs/en/setup).
+
+### Passo 2: baixar o material oficial
+1. Entre em **[learning.lpi.org](https://learning.lpi.org/en/learning-materials/learning-materials/)** e abra o material do **Linux Essentials** na **versão 2.0** (exame 010).
+2. Baixe o **PDF** e salve **dentro da pasta do app** (por exemplo, `linux-essentials-simulator/material.pdf`).
+   O `.gitignore` já bloqueia qualquer `*.pdf`, então ele não vai parar no Git por engano.
+
+### Passo 3: abrir o Claude na pasta do app
+**Linux:**
+```bash
+cd ~/linux-essentials-simulator
+claude
+```
+**Windows:** abra a pasta do app no Explorador, clique na barra de endereço, digite `powershell`, aperte Enter e rode `claude`.
+
+Na primeira vez, ele pede para você fazer login na sua conta Claude.
+
+### Passo 4: pedir as questões
+Cole um pedido como este, trocando o **objetivo** e a **quantidade**:
+
+```text
+Leia o arquivo material.pdf (material oficial da LPI, Linux Essentials 2.0) na parte do
+objetivo 013.2 e crie 15 questões novas para esse objetivo.
+
+Regras:
+- Grave em questions/local.js, no mesmo formato de questions/example.js
+  (window.QB = window.QB || []; window.QB.push(...)). Se o arquivo já existir, acrescente
+  sem apagar as questões que já estão lá.
+- Questões em inglês, no estilo da prova LPI: maioria de escolha única, algumas de
+  múltipla escolha ("Choose TWO") e algumas de completar (fill in the blank).
+- Pelo menos 5 opções em cada questão, com distratores plausíveis, e uma explicação curta em "e".
+- Não copie frases do PDF: escreva com suas palavras.
+- Sempre que a questão envolver o comportamento de um comando, rode o comando no bash
+  para confirmar a resposta antes de gravar.
+- Não altere nenhum outro arquivo.
+```
+
+Para os outros tipos de conteúdo, o pedido é parecido. Basta trocar o destino:
+
+| Quero... | Arquivo de destino | Formato de referência |
+|---|---|---|
+| Mais questões de prova | `questions/local.js` | `questions/example.js` |
+| Notas de estudo de um objetivo | `study/local.js` | `study/example.js` |
+| Um módulo novo do manual do terminal | `terminal/handbook-local.js` | `terminal/handbook-example.js` |
+| Mais exercícios de terminal | `terminal/drills-local.js` | `terminal/drills-example.js` |
+
+> Nos exercícios de terminal, peça também que os `id` comecem com `local-` e que o campo `m` seja o `id` de um módulo do manual que exista.
+
+### Passo 5: usar
+Recarregue o `index.html` no navegador (F5). As questões novas aparecem em **Question bank** e entram nos simulados e treinos.
+
+### Dicas
+- **Revise o que o Claude gerou.** Ele pode errar. Se uma questão estiver estranha, peça: *"revise as questões do objetivo 013.2 em questions/local.js e corrija as que estiverem erradas"*.
+- **Vá por objetivo.** Pedidos menores (10 a 20 questões de um objetivo por vez) dão questões melhores que "crie 200 questões".
+- **Use os pesos da prova:** os objetivos de peso 3 e 4 (013.2, 013.3, 012.1, 014.3) merecem mais questões. Veja a aba **About the exam**.
+- **Ao atualizar o app** com `git pull`, os seus arquivos `local.js` continuam lá. Se você usa o ZIP, copie os arquivos `local.js` para a pasta nova antes de apagar a antiga.
+
 ## Licença
 [MIT](LICENSE)

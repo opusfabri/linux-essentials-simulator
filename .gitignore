@@ -3,3 +3,7 @@
 *.rnote
 backup*/
 *-backup/
+
+# Local content generated from the official material: for personal use only
+local.js
+*-local.js
